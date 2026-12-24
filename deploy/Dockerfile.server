@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+FROM golang:1.26-alpine AS builder
+WORKDIR /src
+
+# Copy only the modules needed by the Cloud Relay Server (isolated from desktop GUI link/)
+COPY kernel ./kernel
+COPY plugins ./plugins
+COPY server ./server
+
+WORKDIR /src/server
+RUN GOWORK=off CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/owlayai-server ./cmd/all-in-one
+
+FROM alpine:3.21
+RUN apk add --no-cache ca-certificates tzdata curl \
+    && addgroup -S owlay && adduser -S owlay -G owlay
+WORKDIR /app
+COPY --from=builder /out/owlayai-server /app/owlayai-server
+RUN mkdir -p /app/data && chown -R owlay:owlay /app
+USER owlay
+
+EXPOSE 8080
+VOLUME ["/app/data"]
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=5 \
+  CMD curl -fsS http://127.0.0.1:8080/healthz || exit 1
+ENTRYPOINT ["/app/owlayai-server"]

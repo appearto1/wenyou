@@ -1,0 +1,21 @@
+{
+  "name": "@mtsec/admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mtsec/api-client": "workspace:*",
+    "@mtsec/i18n": "workspace:*",
+    "@mtsec/schema-form": "workspace:*",
+    "@mtsec/shell": "workspace:*",
+    "@mtsec/ui": "workspace:*",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

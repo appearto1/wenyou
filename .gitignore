@@ -1,0 +1,52 @@
+# Binaries, packages & build outputs
+bin/
+dist/
+releases/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.zip
+*.tar.gz
+coverage.txt
+
+# Local runtime data, encrypted vaults, Magpie caches & secrets (NEVER COMMIT!)
+data/
+.env
+.env.*
+!.env.example
+.mtsec/
+.mtsec-link/
+plugin-host/installed/
+plugin-host/cache/
+plugin-host/.cache/
+*.enc.json
+owlay-vault*
+state.json
+telemetry.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.secret
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.mtsec-backup
+*.mtsec-absent
+
+# Node / pnpm
+node_modules/
+.turbo/
+web/**/dist/
+.pnpm-store/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
